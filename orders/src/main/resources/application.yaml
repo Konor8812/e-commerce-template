@@ -1,0 +1,12 @@
+messaging:
+  producers:
+    order-created:
+      kafka:
+        - topic: orders.created.internal
+      rabbitmq:
+        - exchange: asd
+          routingKey: asd
+
+    order-cancelled:
+      kafka:
+        - topic: orders.cancelled.internal
