@@ -8,5 +8,5 @@ public interface MessageSender {
 
      MessageBrokerType getSenderType();
 
-     void send(MessageDestination destination, String message);
+     void send(MessageDestination destination, Object message);
 }

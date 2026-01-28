@@ -19,11 +19,11 @@ public class EventPublisherImpl implements EventPublisher {
 
     @Override
     public void publish(DomainEvent event) {
-        var routes = routingResolver.resolve(event.type());
+        var routes = routingResolver.resolve(event.eventType());
 
         for (var route : routes) {
             var sender = senders.get(route.brokerType());
-            sender.send(route.destination(), event.content());
+            sender.send(route.destination(), event.getContent());
         }
     }
 }

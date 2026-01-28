@@ -26,7 +26,7 @@ public class EventRoutingResolverImpl implements EventRoutingResolver {
         var routes = new ArrayList<ResolvedRoute>();
 
         config.getKafka().forEach(r ->
-                routes.add(new ResolvedRoute(MessageBrokerType.KAFKA, r.destination()))
+                routes.add(new ResolvedRoute(MessageBrokerType.KAFKA, r.getDestination()))
         );
 
         return routes;

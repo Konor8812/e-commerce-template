@@ -4,5 +4,5 @@ import com.illia.model.dto.OrderDTO;
 import com.illia.model.dto.request.CreateOrderRequest;
 
 public interface OrderService {
-    OrderDTO createOrder(CreateOrderRequest request);
+    OrderDTO createOrder(Long customerId, CreateOrderRequest request);
 }

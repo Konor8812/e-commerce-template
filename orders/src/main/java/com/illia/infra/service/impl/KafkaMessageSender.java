@@ -20,8 +20,9 @@ public class KafkaMessageSender implements MessageSender {
     }
 
     @Override
-    public void send(MessageDestination destination, String message) {
+    public void send(MessageDestination destination, Object message) {
         var kafkaDestination = (KafkaDestination) destination;
-        kafkaTemplate.send(kafkaDestination.topic(), message);
+        var kafkaMessage = (String) message;
+        kafkaTemplate.send(kafkaDestination.topic(), kafkaMessage);
     }
 }

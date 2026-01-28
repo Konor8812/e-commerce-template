@@ -1,7 +1,7 @@
 package com.illia.infra.config;
 
 import com.illia.infra.enums.MessageBrokerType;
-import com.illia.service.MessageSender;
+import com.illia.infra.service.MessageSender;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

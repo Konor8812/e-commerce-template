@@ -1,5 +1,10 @@
 package com.illia.model.event;
 
 
-public record DomainEvent(String type, String content) {
+import java.time.Instant;
+
+public interface DomainEvent {
+    String eventType();
+    Instant occurredAt();
+    Object getContent();
 }

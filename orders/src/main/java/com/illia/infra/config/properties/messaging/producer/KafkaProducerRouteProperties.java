@@ -5,10 +5,10 @@ import com.illia.infra.config.properties.messaging.producer.destination.MessageD
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "kafka")
-public record KafkaProducerRouteProperties(KafkaDestination destination) implements ProducerRouteProperties {
+public record KafkaProducerRouteProperties(String topic) implements ProducerRouteProperties {
 
     @Override
-    public MessageDestination getDestination() {
-        return destination;
+    public KafkaDestination getDestination() {
+        return new KafkaDestination(topic);
     }
 }
