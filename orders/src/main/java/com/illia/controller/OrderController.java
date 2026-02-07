@@ -15,7 +15,7 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping("")
-    public ResponseEntity<OrderDTO> createOrder(@RequestHeader("User-Id") Long userId,
+    public ResponseEntity<OrderDTO> createOrder(@RequestHeader("user-id") Long userId,
                                                 @RequestBody CreateOrderRequest request) {
         return ResponseEntity.ok(orderService.createOrder(userId, request));
     }

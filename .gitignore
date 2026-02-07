@@ -40,3 +40,6 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+tech debt
+/orders/src/main/resources/application-local.yaml

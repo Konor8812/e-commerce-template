@@ -103,7 +103,7 @@ public class OrderServiceImpl implements OrderService {
             itemIds.add(item.productId());
         }
         var productsMap = productService.findAllById(itemIds).stream()
-                .collect(Collectors.toMap(Product::getId, Function.identity()));
+                .collect(Collectors.toMap(Product::getId, p -> p));
         return items.stream()
                 .map(itemDTO -> {
                     var product = productsMap.get(itemDTO.productId());

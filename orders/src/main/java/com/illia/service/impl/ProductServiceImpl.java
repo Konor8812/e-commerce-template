@@ -16,7 +16,7 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
 
     @Override
-    public List<Product> findAllById(ArrayList<Long> itemIds) {
+    public List<Product> findAllById(List<Long> itemIds) {
         return productRepository.findAllById(itemIds);
     }
 }

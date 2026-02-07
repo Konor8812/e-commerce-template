@@ -2,6 +2,10 @@ spring:
   application:
     name: illia-app
 
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}

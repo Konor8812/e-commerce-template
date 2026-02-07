@@ -6,5 +6,5 @@ import java.util.ArrayList;
 import java.util.List;
 
 public interface ProductService {
-    List<Product> findAllById(ArrayList<Long> itemIds);
+    List<Product> findAllById(List<Long> itemIds);
 }
