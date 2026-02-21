@@ -39,11 +39,12 @@ messaging:
   producers:
     order-created:
       kafka:
-        - topic: ${ORDER_CREATED_KAFKA_TOPIC:orders.created.internal}
+        - topic: ${ORDER_CREATED_INTERNAL_KAFKA_TOPIC:orders.created.internal}
+        - topic: ${ORDER_CREATED_AUDIT_KAFKA_TOPIC:orders.created.audit}
       rabbitmq:
         - exchange: ${ORDER_CREATED_RABBIT_EXCHANGE}
           routingKey: ${ORDER_CREATED_RABBIT_ROUTING_KEY}
 
     order-cancelled:
       kafka:
-        - topic: ${ORDER_CANCELLED_KAFKA_TOPIC:orders.cancelled.internal}
+        - topic: ${ORDER_CANCELLED_INTERNAL_KAFKA_TOPIC:orders.cancelled.internal}
