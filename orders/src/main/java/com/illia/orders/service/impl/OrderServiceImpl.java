@@ -1,5 +1,6 @@
 package com.illia.orders.service.impl;
 
+import com.illia.messaging.kafka.event.KafkaDomainEventEnvelope;
 import com.illia.orders.data.repository.OrderOutboxRepository;
 import com.illia.orders.data.repository.OrderRepository;
 import com.illia.orders.enums.OrderEventType;
@@ -29,6 +30,7 @@ import java.util.stream.Collectors;
 
 import static com.illia.orders.enums.OrderEventType.ORDER_CREATED;
 
+//todo: god class, split
 @Service
 @RequiredArgsConstructor
 public class OrderServiceImpl implements OrderService {
@@ -56,11 +58,21 @@ public class OrderServiceImpl implements OrderService {
             item.setOrder(order);
         }
         order = orderRepository.save(order);
+
+        var eventContent = createEvent(ORDER_CREATED, order);
+
+        var envelope = new KafkaDomainEventEnvelope(
+                ORDER_CREATED.getEventName(),
+                order.getId().toString(),
+                Instant.now(),
+                eventContent
+        );
+
         var outbox = OrderOutbox.builder()
                 .eventType(ORDER_CREATED.getEventName())
                 .aggregateId(order.getId())
                 .createdAt(Instant.now())
-                .payload(objectMapperUtils.toJson(createEvent(ORDER_CREATED, order)))
+                .payload(objectMapperUtils.toJson(envelope))
                 .published(false)
                 .build();
         outboxRepository.save(outbox);
@@ -71,9 +83,10 @@ public class OrderServiceImpl implements OrderService {
     private OrderCreatedEvent createEvent(OrderEventType orderEventType, Order order) {
         return OrderCreatedEvent.builder()
                 .orderId(order.getId())
-                .eventType(orderEventType.name())
+                .eventType(orderEventType.getEventName())
                 .customerId(order.getCustomerId())
                 .occurredAt(Instant.now())
+                .totalAmount(order.getTotalAmount())
                 .items(order.getItems().stream().map(item -> OrderItemEvent.builder()
                                 .productId(item.getProductId())
                                 .productName(item.getProductName())

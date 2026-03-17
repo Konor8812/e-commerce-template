@@ -41,5 +41,4 @@ bin/
 ### Mac OS ###
 .DS_Store
 
-tech debt
 **/application-local.yaml

@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: orders-app
+
+  data:
+    mongodb:
+      uri: ${MONGO_DB_URL}
+
+server:
+  port: ${SERVER_PORT:8083}
+  servlet:
+    context-path: ${SERVER_CONTEXT_PATH:/api}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health,info,metrics
+    prometheus:
+      enabled: true
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+  tags:
+    application: conversations-service
+
+
+
+#messaging:
+#  producers:
+#    order-created:
+#      kafka:
+#        - topic: ${ORDER_CREATED_INTERNAL_KAFKA_TOPIC:orders.created.internal}
+#        - topic: ${ORDER_CREATED_AUDIT_KAFKA_TOPIC:orders.created.audit}
+#      rabbitmq:
+#        - exchange: ${ORDER_CREATED_RABBIT_EXCHANGE}
+#          routingKey: ${ORDER_CREATED_RABBIT_ROUTING_KEY}
+#
+#    order-cancelled:
+#      kafka:
+#        - topic: ${ORDER_CANCELLED_INTERNAL_KAFKA_TOPIC:orders.cancelled.internal}

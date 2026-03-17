@@ -1,0 +1,20 @@
+God service /orders/OrderServiceImpl
+db migration/split/REST endpoints
+extract duplicate event-related setup
+DONE: move infrastructure to a separate repo
+kafka event schema registry
+events handler registry observation for not registered handlers
+kafka lazy producer loading
+db indexes
+add validation everywhere
+messages indexes
+orders -> long id
+conversations: participants: [sellerId, customerId] instead of seller+buyer - one index instead of 2
+
+spring:
+  kafka:
+    listener:
+      concurrency: 6
+
+      @Async
+      public void handle(DomainEvent event)

@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: inventory-app
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 8083
+  servlet:
+    context-path: /api
+
+sellers-service:
+  base-url: http://localhost:8085/api
+  check-existence-url: /sellers/{id}

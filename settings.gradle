@@ -1,3 +1,9 @@
 rootProject.name = 'e-commerce-template'
 include 'orders'
+include 'admin'
+include 'auth'
+include 'inventory'
+include 'sellers'
+include 'notifications'
+include 'conversations'
 

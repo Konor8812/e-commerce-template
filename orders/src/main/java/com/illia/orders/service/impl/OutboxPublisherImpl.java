@@ -18,15 +18,13 @@ public class OutboxPublisherImpl implements OutboxPublisher {
     private final OrderOutboxRepository outboxRepository;
     private final EventPublisher eventPublisher;
 
+    // todo: at least once -> exactly once
     @Scheduled(fixedDelay = 1000)
     @Override
     public void publish() {
-        System.out.println("Polling outbox: ");
         var events = outboxRepository.findByPublished(false);
-        System.out.println("Found " + events.size() + " unpublished outboxes");
         for (var outbox : events) {
             eventPublisher.publish(buildDomainEvent(outbox));
-            System.out.println("Outbox: " + outbox.getId() + " was published");
             outbox.markPublished();
         }
         outboxRepository.saveAll(events);

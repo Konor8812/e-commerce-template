@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/admin/build/resources/main/db/migration/V1__create_order_tables.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/admin/src/main/resources/db/migration/V1__create_user_profile__and_role_tables.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/auth/build/resources/main/db/migration/V1__create_order_tables.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/auth/src/main/resources/db/migration/V1__create_auth_user_and_oauth_account_tables.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/inventory/build/resources/main/db/migration/V1__create_order_tables.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/inventory/src/main/resources/db/migration/V1__create_products_tables.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/notifications/src/main/resources/db/migration/V1__create_notivication_tables.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/sellers/build/resources/main/db/migration/V1__create_order_tables.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/sellers/src/main/resources/db/migration/V1__create_users_and_products_tables.sql" dialect="GenericSQL" />
+  </component>
+</project>

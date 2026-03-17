@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: notifications-app
+
+  mail:
+    host: ${NOTIFICATIONS_MAIL_HOST}
+    port: ${NOTIFICATION_MAIL_PORT}
+    username: $NOTIFICATION_USERNAME}
+    password: ${NOTIFICATIONS_PASSWORD
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: PLAIN
+      sasl.jaas.config: >
+        org.apache.kafka.common.security.plain.PlainLoginModule required
+        username=${KAFKA_SASL_JAAS_CONFIG_USERNAME}
+        password=${KAFKA_SASL_JAAS_CONFIG_PASSWORD};
+
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      acks: all
+#      retries: 3
+
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+
+server:
+  port: 8082
+  servlet:
+    context-path: /api
+
+messaging:
+#  kafka:
+#    listener:
+#      enabled: false
+
+#  producers:
+#    order-created:
+#      kafka:
+#        - topic: orders.created.internal
+#        - topic: orders.created.audit
+
+  consumers:
+    order-created:
+      kafka:
+        - topic: orders.created.internal
+          groupId: notifications-service
